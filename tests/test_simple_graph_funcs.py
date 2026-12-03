@@ -1,7 +1,10 @@
 import os
 import tempfile
 import pydot
-from project.simple_graph_funcs import get_graph_info, create_and_save_two_cycled_graph
+from project.regular_languages.simple_graph_funcs import (
+    get_graph_info,
+    create_and_save_two_cycled_graph,
+)
 
 
 def test_get_graph_info():

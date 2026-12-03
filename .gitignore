@@ -149,3 +149,6 @@ _minted-presentation/
 
 # MacOS
 .DS_Store
+
+# ANTLR generated parser sources
+project/graph_query_language/generated/

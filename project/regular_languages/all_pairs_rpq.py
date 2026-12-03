@@ -6,7 +6,7 @@ from pyformlang.finite_automaton import Epsilon, Symbol
 from scipy.sparse import coo_matrix, csr_matrix, eye, kron
 from scipy.sparse.csgraph import breadth_first_order
 
-from project.automaton_conversion import graph_to_nfa, regex_to_dfa
+from .automaton_conversion import graph_to_nfa, regex_to_dfa
 
 
 class AdjacencyMatrixFA:

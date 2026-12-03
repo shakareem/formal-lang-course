@@ -24,9 +24,21 @@ class _SyntaxErrorListener(ErrorListener):
         self.errors.append((line, column, msg))
 
 
+_END_OF_FILE_MARKER = "<EOF>"
+
+
+def _strip_grammarinator_eof_marker(program: str) -> str:
+    """Remove the literal EOF marker written by Grammarinator's serializer."""
+    stripped = program.rstrip()
+    if stripped.endswith(_END_OF_FILE_MARKER):
+        return stripped[: -len(_END_OF_FILE_MARKER)].rstrip()
+    return program
+
+
 def program_to_tree(program: str) -> tuple[ParserRuleContext, bool]:
     """Parse a program and report whether it is syntactically valid."""
     errors = _SyntaxErrorListener()
+    program = _strip_grammarinator_eof_marker(program)
 
     lexer = QueryLanguageLexer(InputStream(program))
     lexer.removeErrorListeners()

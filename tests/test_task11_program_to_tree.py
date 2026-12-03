@@ -1,7 +1,7 @@
 import pytest
 from antlr4 import ParserRuleContext
 
-from project.graph_query_language import program_to_tree
+from project.graph_query_language import program_to_tree, tree_to_program
 
 VALID_PROGRAMS = [
     "",
@@ -92,3 +92,31 @@ def test_missing_comma_is_invalid() -> None:
 
     assert not is_valid
 
+
+def test_grammarinator_end_of_file_marker_is_ignored() -> None:
+    tree, is_valid = program_to_tree("let g is graph <EOF>\n")
+
+    assert is_valid
+    assert tree_to_program(tree) == "let g is graph"
+
+
+def test_end_of_file_marker_may_be_the_whole_program() -> None:
+    tree, is_valid = program_to_tree("<EOF>")
+
+    assert is_valid
+    assert tree_to_program(tree) == ""
+
+
+@pytest.mark.parametrize(
+    "program",
+    [
+        "<EOF> let g is graph",
+        "let <EOF> g is graph",
+        "let g is graph <EOF> <EOF>",
+        "let x = <EOF>",
+    ],
+)
+def test_end_of_file_marker_is_only_allowed_at_the_end(program: str) -> None:
+    _, is_valid = program_to_tree(program)
+
+    assert not is_valid
